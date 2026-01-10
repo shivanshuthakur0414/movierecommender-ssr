@@ -91,7 +91,7 @@ new_df=pickle.load(open('new_df.pkl', 'wb'))
 @st.cache_data(show_spinner="Computing similarity matrix...")
 def compute_similarity(df):
     cv = CountVectorizer(max_features=5000, stop_words='english')
-    vectors=cv.fit_transform(new_df['tags']).toarray()
+    vectors=cv.fit_transform(new_df['tags'])
     similarity=cosine_similarity(vectors)
     return similarity
     
