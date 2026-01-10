@@ -2,7 +2,7 @@ import streamlit as st
 import pickle
 import pandas as pd
 import requests
-from dotenv import load_dotenv
+# from dotenv import load_dotenv
 import os
 # ------------------ Page Config ------------------
 st.set_page_config(
@@ -59,7 +59,7 @@ st.markdown(
 
 @st.cache_data(show_spinner=False)
 def fetch_poster(movie_id):
-    load_dotenv()  # <-- THIS LINE IS REQUIRED
+    # load_dotenv()  # <-- THIS LINE IS REQUIRED
     headers = {"User-Agent": "Mozilla/5.0"}
     api_key = os.getenv("TMDB_API_KEY")
     try:
