@@ -4,6 +4,9 @@ import pandas as pd
 import requests
 # from dotenv import load_dotenv
 import os
+
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
 # ------------------ Page Config ------------------
 st.set_page_config(
     page_title="Movie Recommender",
@@ -78,7 +81,23 @@ def fetch_poster(movie_id):
 
 
 # ------------------ Load Data ------------------
-similarity = pickle.load(open('similarity.pkl', 'rb'))
+new_df=pickle.load(open('new_df.pkl', 'wb'))
+
+
+
+
+
+
+@st.cache_data(show_spinner="Computing similarity matrix...")
+def compute_similarity(df):
+    cv = CountVectorizer(max_features=5000, stop_words='english')
+    vectors=cv.fit_transform(new_df['tags']).toarray()
+    similarity=cosine_similarity(vectors)
+    return similarity
+    
+
+similarity = compute_similarity(new_df)
+# similarity = pickle.load(open('similarity.pkl', 'rb'))
 movies = pickle.load(open('movies.pkl', 'rb'))
 
 # ------------------ Header ------------------
